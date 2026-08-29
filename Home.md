@@ -42,6 +42,8 @@ Call the table directly. The returned metatable will be a fully working _Signal_
 Call the .new() function. It will have the same return as using the first way.
 ### Third way
 Call the .Wrap() function. Functions the same as any other way of creation, but this _Signal_ instance will fire if the wrapped signal fires.
+
+You have to pass a RBXScriptSignal as its first argument. Because of that auto-complete by generics via arguments inside the constructor function is rendered invalid. Use alternative methods for that if you use Wrap, especially since it doesnt pull the function types from the RBXScriptSignal.
 ### Example:
 ```lua
 local Signal = require(**Path to the Signal Module location**)
