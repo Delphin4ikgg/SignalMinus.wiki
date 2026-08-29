@@ -1,5 +1,5 @@
 # Description
-:Destroy() - Disconnects the _ConnectionLike_, and sets the connected state to false.
+:Disconnects() - Disconnects the _ConnectionLike_, and sets the connected state to false.
 
 Accepts no arguments.
 # Usage
