@@ -13,11 +13,11 @@ If "Wake_Waiters_On_Signal_Destroy" is true, and the ConnectionLike is either di
 
 **THE MESSAGE IS A STRING. IT DIFFERS DEPENDING ON WHAT FUNCTION DISCONNECTED IT. WILL NOT RESUME IF THE _ConnectionLike_ ITSELF, NOT THE SIGNAL WAS DESTROYED OR DISCONNECTED.**
 
-If you wish to leave the threads hanging on either a _Signal:DisconnectAll()_ or _Signal:Destroy()_ function call, set "Wake_Waiters_On_Signal_Destroy" to false. it is located at the **TOP** of the module.
+If you wish to leave the threads hanging on either a _Signal:DisconnectAll()_ or _Signal:Destroy()_ function call, set "Wake_Waiters_On_Signal_Destroy" to false. It is located at the **TOP** of the module.
 
 The variable is a const, and is **GLOBAL** to all _Signal_'s.
 # Usage
-Use this if you need to use _:Connect()_ but need it needs to fire only once, and need to halt execution until the first dispatch, with the arguments passed as the return of the function.
+Use this if you need to use _:Connect()_ but it needs to fire only once, and need to halt execution until the first dispatch, with the arguments passed as the return of the function.
 # Notes
  - Function is a _:Connect()_ function call, disconnects itself first time it is dispatched and resumes the thread that called it.
  - Because of that inherits the same O(1) time complexity.
