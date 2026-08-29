@@ -3,7 +3,7 @@
 
 **Alive** meaning that the _ConnectionLike_ is currently connected, and can be traversed.
 
-Doesn't care is the _Signal_ is destroyed. But will return 0 in that case, as both _Signal:Disconnect()_ and _Signal:DisconnectAll()_ set _len (internal variable, thats why the call is O(1)) to 0.
+Doesn't care if the _Signal_ is destroyed. But will return 0 in that case, as both _Signal:Destroy()_ and _Signal:DisconnectAll()_ set _len (internal variable, that's why the call is O(1)) to 0.
 
 Accepts no arguments.
 # Usage
