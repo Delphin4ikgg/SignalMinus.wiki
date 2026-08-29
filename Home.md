@@ -27,7 +27,7 @@ It requires the task library, and support for newproxy(). It is recommended you 
 
 Signal- recycles a cached thread, but if that thread yeilds, the _Signal_ starts using a thread pool.
 
-It's dispatches snapshot the tail, trying to avoid dispacthing _ConnectionLike_'s that had been added mid-fire early.
+It's dispatches snapshot the tail, stopping the traversal if it reaches it, will execute the tail function although, the check is only performed before traversal to the next _ConnectionLike_ node.
 
 The Signal Module was designed to be a generalist, having a somewhat simple API, but still a feature rich one, while not having major drawbacks, and combining 2 different ways of thread reuse, avoiding most of their flaws, but adds new ones sadly.
 # API
@@ -120,6 +120,26 @@ Signal:Destroy()
 -- Also disconnects the RBXScriptConnection if the Signal instance was created with .Wrap().
 ```
 
+## Signal Variables
+
+Mainly check out _ConnectionLike.Connected_.
+
+This part covers what "Wake_Waiters_On_Signal_Destroy" does, and what Signal.Is() does.
+
+### Waking Waiters On :Destroy() or :DisconnectAll() function calls
+The variable name "Wake_Waiters_On_Signal_Destroy" may suggest that it only wakes waiters on a _Signal:Destroy()_ function call, but it will also wake them on a _Signal:DisconnectAll()_ function call, with their respective messages.
+
+:Destroy() - "Signal-: Signal was destroyed."
+:DisconnectAll() - "Signal-: Signal was disconnected."
+
+If it is set to false the :Wait() calls will be left hanging even after caling _Signal:Destroy()_ or _Signal:DisconnectAll()_. On any _ConnectionLike_ method call waiting threads will be left hanging, ignoring the variable.
+### Signal.Is()
+Returns a variable that determines if the table is **probably** a _Signal_ instance.
+
+It uses a global (Global in terms of that it is shared between all the _Signal_ instances) "_marker" internal variable, which is a reference to the "UNIVERSAL_MARKER", which in itself is a userdata created via newproxy(false) function call. 
+
+**Not foolproof.** But reliable enough to be a valid function. Feel free to change the "_marker" internal variable (i.e. the _marker variable inside of the _Signal_ instance) to anything you like but do note this will make it so that this function will likely return false, even if the _Signal_ instance is a valid _Signal_ instance.
+
 # Why Signal-?
 Signal- is somewhat feature rich, but still maintains a clean and consise API.
 
@@ -129,7 +149,7 @@ It was made to be flexible, supporting multiple ways to create a _Signal_ instan
 
 If the project is new, and you are not sure what exacly you will need, or you're just lost, maybe this is the Signal Module for you.
 
-It may not be the fastest for your use case, but it should be generaly fast in most applications. (Although it is known that it lacks in non-yeilding listeners in terms of speed.)
+It may not be the fastest for your use case, but it should be generally fast in most applications. (Although it is known that it lacks in non-yeilding listeners in terms of speed.)
 # FAQ
 
 Q: Where can i get the Signal- Module?
