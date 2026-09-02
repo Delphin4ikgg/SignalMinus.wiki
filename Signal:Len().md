@@ -14,3 +14,14 @@ Use this to get the number or count of all the current **ALIVE** _ConnectionLike
  - Function itself should be O(1).
  - Extremely cheap to call. Don't be afraid to call it multiple times.
  - You could also use #_Signal_, it will return the same number as :Len().
+# Code Example
+Note: We assume you already read the *Home* page of the wiki, and know how to create the signal.
+Signal variable is a *Signal* instance, Connection variable is a *ConnectionLike** instance.
+```lua
+if Signal:Len() == #Signal then
+  print("They are equal!")
+end
+print(Signal:Len()) -- Prints out the estimate of the current number of alive connections
+```
+# Advanced
+You can also use #Signal instead of :Len(). Both work fine. In fact they are 1 to 1.
