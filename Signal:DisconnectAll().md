@@ -10,3 +10,15 @@ Will error on a destroyed state, throwing a generic error.
 Use this to disconnect all the current listeners.
 # Note
  - Function itself should be O(n).
+# Code Example
+Note: We assume you already read the *Home* page of the wiki, and know how to create the signal.
+Signal variable is a *Signal* instance, Connection variable is a *ConnectionLike** instance.
+```lua
+Signal:Connect(function() print("1") end)
+
+Signal:DisconnectAll()
+
+Signal:Fire() -- Outputs nothing, all the listeners are unlinked.
+```
+# Advanced
+Traverses the linked list the same as a :Fire() call
