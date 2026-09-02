@@ -1,11 +1,11 @@
 # Description
-:Connect() - Creates a new _ConnectionLike_ metatable (ref. _ConnectionLike_), appending it to the **TAIL** of the _linked list_.
+:Connect() - Creates a new _ConnectionLike_ metatable, appending it to the **TAIL** of the _linked list_.
 
 If the _Signal_ is destroyed, instead will error with the generic message of the _Signal_ being in a destroyed state.
 # Arguments
 Accepts a function as its first argument. You can specify what arguments will the function accept.
 
-Will autocomplete if the _Signal_ is typed. (Ref. _Signal_)
+Will autocomplete if the _Signal_ is typed.
 # Usage
 Use this to connect a function to the _Signal_. Pretty simple right?
 # Notes
