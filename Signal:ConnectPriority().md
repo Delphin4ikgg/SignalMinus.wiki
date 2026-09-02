@@ -6,3 +6,7 @@ Keep in mind this will be overridden by subsequent _Signal:ConnectPriority()_ ca
 # Notes
  - Function is a _:Connect()_ function call, just appends to the start of the _linked list_ instead.
  - Because of that inherits the same O(1) time complexity.
+# Code Example
+Same as _Signal:Connect()_, except the function name is different
+# Advanced
+Appends to the head instead. No real additional computational overheat compared to _Signal:Connect()_
