@@ -21,3 +21,15 @@ Use this if you need to use _:Connect()_ but it needs to fire only once, and nee
 # Notes
  - Function is a _:Connect()_ function call, disconnects itself first time it is dispatched and resumes the thread that called it.
  - Because of that inherits the same O(1) time complexity.
+# Code Example
+Note: We assume you already read the *Home* page of the wiki, and know how to create the signal.
+Signal variable is a *Signal* instance, Connection variable is a *ConnectionLike** instance.
+```lua
+Signal:FireDeferred(true)
+
+local bool = Signal:Wait()
+
+print(bool) -- "true".
+```
+# Advanced
+Same as :Once() but, it stores the thread in an internal variable as explained already.
