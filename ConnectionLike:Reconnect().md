@@ -14,7 +14,7 @@ Connection:Reconnect() -- You can't do this since it hasn't been disconected.
 
 Connection:Disconnect()
 
-Connection:Reconnect() - The ConnectionLike can be fired again!
+Connection:Reconnect() -- The ConnectionLike can be fired again!
 ```
 # Advanced
 Is actually a "reskin" of _Signal:Connect()_ with additional checks for being connected and not destroyed.
