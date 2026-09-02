@@ -5,7 +5,7 @@ If the _Signal_ is destroyed, instead will error with the generic message of the
 # Arguments
 Accepts any arguments.
 
-Will autocomplete if the _Signal_ is typed. (Ref. _Signal_ in the Home page)
+Will autocomplete if the _Signal_ is typed.
 # Usage
 Use this to fire all the current listeners of that _Signal_.
 # Notes
