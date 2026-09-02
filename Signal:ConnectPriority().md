@@ -9,4 +9,4 @@ Keep in mind this will be overridden by subsequent _Signal:ConnectPriority()_ ca
 # Code Example
 Same as _Signal:Connect()_, except the function name is different
 # Advanced
-Appends to the head instead. No real additional computational overheat compared to _Signal:Connect()_
+Appends to the head instead. No real additional computational overheaв compared to _Signal:Connect()_
