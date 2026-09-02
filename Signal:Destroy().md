@@ -16,4 +16,7 @@ Signal:Destroy() -- Nothing after this can really be done. Consider this a "dead
 ```
 # Advanced
 Sets the internal _Signal_ not _ConnectionLike_'s destroyed state to true, invalidating and forcing all the functions to error, except :Destroy() itself.
+
 Will instantly unlink the linked list from the _Signal_. Preventing any and all subsequent :Fire() calls, if any somehow occur bypassing the destroyed flag.
+
+Operates similarly to :DisconnectAll() except the instant unlink quirk.
