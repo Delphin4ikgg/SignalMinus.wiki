@@ -5,3 +5,7 @@ Use this if you need to use _:Fire()_ but need it to be deferred, as this functi
 # Notes
  - Function is a _:Fire()_ function call wrapped in a task.defer, with additional checks.
  - Because of that inherits the same O(n) time complexity.
+# Code Example
+Same as :Fire() function call but a different function name.
+# Advanced
+Does the destroyed internal variable check first, then uses task.defer to defer a :Fire() function call.
